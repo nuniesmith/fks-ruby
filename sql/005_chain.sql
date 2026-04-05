@@ -4,7 +4,7 @@
 -- Must run against ruby_db (the data/engine database).
 -- Run: psql -U fks_user -d ruby_db -f 06_chain.sql
 
-\set fks_data_db `echo "${POSTGRES_DATA_DB:-ruby_db}"`
+\set fks_data_db `echo "${RUBY_DB:-ruby_db}"`
 
 \connect :fks_data_db
 

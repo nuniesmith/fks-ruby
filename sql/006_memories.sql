@@ -11,7 +11,7 @@
 -- Run order: after 06_chain.sql
 -- Run:  psql -U fks_user -d ruby_db -f 07_memories.sql
 
-\set fks_data_db `echo "${POSTGRES_DATA_DB:-ruby_db}"`
+\set fks_data_db `echo "${RUBY_DB:-ruby_db}"`
 
 \connect :fks_data_db
 

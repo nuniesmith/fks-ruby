@@ -6,7 +6,7 @@
 -- Variables resolved at container start from environment via \getenv:
 --   POSTGRES_USER     — DB user (default: fks_user)
 --   POSTGRES_PASSWORD — DB password
---   POSTGRES_DATA_DB  — secondary database name (default: ruby_db)
+--   RUBY_DB  — secondary database name (default: ruby_db)
 --
 -- NOTE: \getenv requires psql 14+ (bundled with postgres:14+).
 --
@@ -24,7 +24,7 @@
 
 \getenv fks_user     POSTGRES_USER
 \getenv fks_pass     POSTGRES_PASSWORD
-\getenv fks_data_db  POSTGRES_DATA_DB
+\getenv fks_data_db  RUBY_DB
 
 -- ---------------------------------------------------------------------------
 -- Create the data/engine database owned by the application user.

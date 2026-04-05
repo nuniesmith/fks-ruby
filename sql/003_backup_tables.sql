@@ -4,7 +4,7 @@
 -- Must run against ruby_db (the data/engine database).
 -- =============================================================================
 
-\set fks_data_db `echo "${POSTGRES_DATA_DB:-ruby_db}"`
+\set fks_data_db `echo "${RUBY_DB:-ruby_db}"`
 \set fks_user    `echo "${POSTGRES_USER:-fks_user}"`
 
 \connect :fks_data_db
