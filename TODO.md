@@ -1,6 +1,6 @@
 # fks-ruby — TODO
 
-> **Repo:** `github.com/nuniesmith/fks-ruby`
+> **Repo:** `github.com/nuniesmith/ruby`
 > **Last synced from master todo:** 2026-04-03
 
 ---
