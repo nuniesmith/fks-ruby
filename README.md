@@ -2,7 +2,7 @@
 
 **Python trading system for FKS — source code only.**
 
-This repo contains the Python backend that powers the FKS trading platform: market data ingestion, signal generation, CNN model training, execution routing, paper trading, and FastAPI REST/SSE APIs. Infrastructure (Docker, compose, CI/CD) lives in [fks](https://github.com/nuniesmith/fks).
+This repo contains the Python backend that powers the FKS trading platform: market data ingestion, signal generation, CNN model training, execution routing, paper trading, and FastAPI REST/SSE APIs. Infrastructure (Docker, compose, CI/CD) lives in [fks-full](https://github.com/nuniesmith/fks-full).
 
 ---
 
@@ -52,21 +52,21 @@ Alertmanager → AlertmanagerSignalMonitor (Ruby)
 ## Development
 
 ```bash
-# Install dependencies
+# Install dependencies (add [test] for the full ML test deps)
 pip install -e ".[dev]"
 
-# Run tests
-pytest tests/ -x -q
+# Run tests (pytest config in pyproject.toml wires PYTHONPATH)
+pytest -x -q
 
-# Run a specific service locally (needs .env)
-python -m src.services.data.main
-python -m src.services.engine.main
+# Run the data service locally — src/ must be on PYTHONPATH, since the
+# packages import as top-level (e.g. `from core...`, `from services...`).
+PYTHONPATH=src uvicorn services.data.main:app --host 0.0.0.0 --port 8000
 
-# Generate Pine Script indicator
-python -m src.integrations.pine.main
+# Generate a Pine Script indicator
+PYTHONPATH=src python -m integrations.pine.main
 ```
 
-Required env vars are documented in [fks/.env.example](https://github.com/nuniesmith/fks/blob/main/.env.example).
+Required env vars are documented in [fks-full/.env.example](https://github.com/nuniesmith/fks-full/blob/main/.env.example).
 
 ## Key design principles
 
@@ -77,12 +77,12 @@ Required env vars are documented in [fks/.env.example](https://github.com/nunies
 
 ## Deployment
 
-Deployed via [fks](https://github.com/nuniesmith/fks). The Dockerfile in that repo clones this repo at build time and builds from source. No Docker config lives here.
+Deployed via [fks-full](https://github.com/nuniesmith/fks-full). The Dockerfile in that repo clones this repo at build time (`RUBY_REF`) and builds from source. No Docker config lives here.
 
 ## Stats
 
-- ~296K lines of Python
-- 5,351+ tests
-- 499 `.py` files
-- 60+ FastAPI route files
-- 8 Postgres migrations
+- ~190K lines of Python (src + tests)
+- 5,300+ test functions across 76 test files
+- ~350 `.py` files (283 under `src/`)
+- FastAPI REST + SSE across the data / engine / web apps
+- 8 Postgres migrations (`sql/001`–`008`)
