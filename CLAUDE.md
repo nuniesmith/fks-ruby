@@ -2,9 +2,9 @@
 
 > **Repo:** `github.com/nuniesmith/ruby`
 > The Python trading system for FKS. Built into the `nuniesmith/fks:ruby`
-> Docker image by the **fks-full** orchestration repo (via `git clone` at
+> Docker image by the **fks** orchestration repo (via `git clone` at
 > `${RUBY_REF:-main}`, or by copying `src/ruby/` from its tree). Infrastructure
-> (Docker, compose, nginx, Prometheus, CI/CD) lives in **fks-full**, not here.
+> (Docker, compose, nginx, Prometheus, CI/CD) lives in **fks**, not here.
 
 ## What this is
 
@@ -72,7 +72,7 @@ mypy src/
 # Run the data service locally
 PYTHONPATH=src uvicorn services.data.main:app --host 0.0.0.0 --port 8000
 
-# Build/run the full stack: from the fks-full repo
+# Build/run the full stack: from the fks repo
 #   ./run.sh all   |   docker compose up -d ruby   |   docker compose logs -f ruby
 ```
 
@@ -95,7 +95,7 @@ PYTHONPATH=src uvicorn services.data.main:app --host 0.0.0.0 --port 8000
   `EXECUTION_MODE=paper_trading` is the default — never default to `live`.
 - **Ruby is the data source of truth.** Janus pulls bars from
   `http://fks_ruby:8000` (`PYTHON_DATA_SERVICE_URL`). Don't add a second data path.
-- **SQL schema is owned here** (`sql/001–008`); fks-full's Postgres image applies it.
+- **SQL schema is owned here** (`sql/001–008`); fks's Postgres image applies it.
 
 ## Known issue — runtime module paths (in-flight layout migration)
 
@@ -103,14 +103,14 @@ The code is **`src/`-rooted with top-level packages** (run as
 `services.data.main`, `src.main`). However, some artifacts still reference a
 planned `lib/` + `entrypoints/` layout that has **not** landed:
 
-- fks-full `infrastructure/docker/services/ruby/supervisord.conf` launches
+- fks `infrastructure/docker/services/ruby/supervisord.conf` launches
   `entrypoints.data.main`, `lib.services.engine.main`, `entrypoints.factory`,
   `lib.services.web.main` — none of which exist here.
 - Several module docstrings say `lib.services.*` / `PYTHONPATH=src` for modules
   that are actually importable as `services.*`.
 - There is **no `services/engine/` entry module** yet (referenced by supervisord).
 
-Before the fks-full stack can start the ruby container, the supervisord
+Before the fks stack can start the ruby container, the supervisord
 commands + Dockerfile `APP_SRC`/`PYTHONPATH` must be aligned with this layout
 (or the code moved to `lib/`+`entrypoints/`). Pick one direction and apply it
 consistently across both repos.

@@ -36,7 +36,7 @@ coverage.xml
 .ipynb_checkpoints/
 
 # ──────────────────────────────────────────────────────────────────────────
-# Secrets & local config  (never commit — see fks-full/.env.example)
+# Secrets & local config  (never commit — see fks/.env.example)
 # ──────────────────────────────────────────────────────────────────────────
 .env
 .env.local

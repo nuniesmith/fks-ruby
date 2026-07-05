@@ -4,7 +4,7 @@
 # The Python backend for the FKS trading platform: market-data ingestion,
 # signal generation, CNN training, execution routing, paper trading, and the
 # FastAPI REST/SSE APIs. Infrastructure (Docker, compose, CI/CD) lives in the
-# fks-full orchestration repo, which builds this repo's image at deploy time.
+# fks orchestration repo, which builds this repo's image at deploy time.
 # =============================================================================
 
 [build-system]

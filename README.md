@@ -2,7 +2,7 @@
 
 **Python trading system for FKS — source code only.**
 
-This repo contains the Python backend that powers the FKS trading platform: market data ingestion, signal generation, CNN model training, execution routing, paper trading, and FastAPI REST/SSE APIs. Infrastructure (Docker, compose, CI/CD) lives in [fks-full](https://github.com/nuniesmith/fks-full).
+This repo contains the Python backend that powers the FKS trading platform: market data ingestion, signal generation, CNN model training, execution routing, paper trading, and FastAPI REST/SSE APIs. Infrastructure (Docker, compose, CI/CD) lives in [fks](https://github.com/nuniesmith/fks).
 
 ---
 
@@ -66,7 +66,7 @@ PYTHONPATH=src uvicorn services.data.main:app --host 0.0.0.0 --port 8000
 PYTHONPATH=src python -m integrations.pine.main
 ```
 
-Required env vars are documented in [fks-full/.env.example](https://github.com/nuniesmith/fks-full/blob/main/.env.example).
+Required env vars are documented in [fks/.env.example](https://github.com/nuniesmith/fks/blob/main/.env.example).
 
 ## Key design principles
 
@@ -77,7 +77,7 @@ Required env vars are documented in [fks-full/.env.example](https://github.com/n
 
 ## Deployment
 
-Deployed via [fks-full](https://github.com/nuniesmith/fks-full). The Dockerfile in that repo clones this repo at build time (`RUBY_REF`) and builds from source. No Docker config lives here.
+Deployed via [fks](https://github.com/nuniesmith/fks). The Dockerfile in that repo clones this repo at build time (`RUBY_REF`) and builds from source. No Docker config lives here.
 
 ## Stats
 
